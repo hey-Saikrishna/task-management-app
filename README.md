@@ -1,3 +1,5 @@
+<img width="1920" height="1080" alt="Screenshot (463)" src="https://github.com/user-attachments/assets/711678b9-5a78-4761-b1b6-6e710ce268d6" />
+<img width="1920" height="1080" alt="Screenshot (462)" src="https://github.com/user-attachments/assets/01457707-afc3-4df3-8d0a-24f1953032d6" />
 # TaskFlow - Task Management Application
 
 A beginner-friendly three-tier application for DevOps practice.
