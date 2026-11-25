@@ -1,101 +1,230 @@
-# TaskFlow - Task Management Application
+# TaskFlow – Task Management Application
 
-A beginner-friendly three-tier application for DevOps practice.
+A containerized three-tier Task Management Application deployed on AWS EC2 using Docker Compose.
 
-## Architecture
+TaskFlow provides a dashboard to create, manage, search, and track tasks with different priorities and statuses.
 
-- **Frontend:** React + Vite, served by Nginx.
-- **Backend:** Python Flask REST API served by Gunicorn.
-- **Database:** PostgreSQL 16.
-- **Container orchestration:** Docker Compose.
+## Project Overview
 
-The browser talks to Nginx. Nginx serves the React interface and forwards `/api/` requests to Flask. Flask reads and writes task records in PostgreSQL.
+This project demonstrates how to containerize and deploy a full-stack application using AWS, Docker, and Docker Compose.
 
-## Features
+### Technology Stack
 
-- Create, view, update task status, and delete tasks.
-- Task dashboard with status counts.
-- Search and status filters.
-- Task priority and optional due date.
-- Database health endpoint.
+| Component | Technology |
+|---|---|
+| Frontend | React, Vite |
+| Web Server | Nginx |
+| Backend | Python, Flask |
+| Application Server | Gunicorn |
+| Database | PostgreSQL 16 |
+| Containerization | Docker |
+| Container Management | Docker Compose |
+| Cloud Platform | AWS EC2 |
+| Operating System | Ubuntu Linux |
+| Version Control | Git, GitHub |
 
-## Run locally with Docker
+## Application Features
 
-Requirements: Docker Desktop with Docker Compose.
+- Create new tasks.
+- View all tasks.
+- Update task details and status.
+- Delete tasks.
+- Manage Pending, In Progress, and Completed tasks.
+- Assign task priorities.
+- Set optional due dates.
+- Search and filter tasks.
+- View dashboard statistics.
 
-1. Copy `.env.example` to `.env`.
-2. Open `.env` and replace the sample database password with a strong password.
-3. Open a terminal in this project folder.
-4. Run:
+## Application Architecture
+
+TaskFlow follows a three-tier architecture with three Docker containers.
+
+```text
+                    USER
+                      |
+                      v
+                WEB BROWSER
+                      |
+                  HTTP :80
+                      |
+                      v
+              AWS EC2 INSTANCE
+                      |
+                 DOCKER COMPOSE
+                      |
+          +-----------+-----------+
+          |           |           |
+          v           v           v
+      FRONTEND      BACKEND     DATABASE
+       React         Flask     PostgreSQL
+       Nginx        Gunicorn      16
+          |           |
+          +---------->|
+                      |
+                  SQL QUERIES
+                      |
+                      v
+                  DATABASE
+```
+
+### Container Responsibilities
+
+**1. Frontend Container**
+- React application.
+- Nginx web server.
+- Serves the frontend interface.
+- Forwards `/api/` requests to the backend.
+
+**2. Backend Container**
+- Python Flask REST API.
+- Gunicorn application server.
+- Handles task management operations.
+- Communicates with PostgreSQL.
+
+**3. Database Container**
+- PostgreSQL 16.
+- Stores task information.
+- Uses a Docker named volume for persistent database storage.
+
+## Docker Containers
+
+| Container | Technology | Port |
+|---|---|---|
+| taskflow-frontend | React + Nginx | 80 |
+| taskflow-backend | Flask + Gunicorn | 5000 (internal) |
+| taskflow-db | PostgreSQL 16 | 5432 (internal) |
+
+The frontend is exposed on port 80. Backend and database ports are not published to the public internet.
+
+## AWS Deployment
+
+The application is deployed on an AWS EC2 Ubuntu instance.
+
+Deployment activities:
+
+1. Created an AWS EC2 Ubuntu instance.
+2. Installed Docker Engine and Docker Compose.
+3. Cloned the application repository from GitHub.
+4. Configured environment variables.
+5. Configured Docker Compose services.
+6. Built frontend and backend Docker images.
+7. Started all three containers.
+8. Configured container health checks.
+9. Configured Nginx reverse proxy.
+10. Configured AWS Security Group HTTP access.
+11. Verified application access through a web browser.
+
+## Docker Compose Commands
+
+Check running containers:
+
+```bash
+docker compose ps
+```
+
+Start application:
+
+```bash
+docker compose up -d
+```
+
+Build and start application:
 
 ```bash
 docker compose up -d --build
 ```
 
-5. Open `http://localhost` in your browser.
-
-## Useful commands
+View container logs:
 
 ```bash
-docker compose ps
 docker compose logs -f
+```
+
+View backend logs:
+
+```bash
 docker compose logs -f backend
-docker compose logs -f db
+```
+
+Stop containers without deleting database data:
+
+```bash
 docker compose down
 ```
 
-To stop containers but preserve database data, use `docker compose down`.
-To delete containers AND the database volume (this permanently deletes saved tasks), use `docker compose down -v`.
+## API Endpoints
 
-## API endpoints
-
-| Method | Endpoint | Purpose |
+| Method | Endpoint | Description |
 |---|---|---|
 | GET | `/api/health` | Application and database health |
-| GET | `/api/tasks` | List tasks |
+| GET | `/api/tasks` | Retrieve all tasks |
 | POST | `/api/tasks` | Create a task |
-| PATCH | `/api/tasks/<id>` | Update task fields/status |
+| PATCH | `/api/tasks/<id>` | Update a task |
 | DELETE | `/api/tasks/<id>` | Delete a task |
 
-Example create request:
+## Project Structure
 
-```json
-{
-  "title": "Deploy application to AWS",
-  "description": "Build Docker images and deploy with Compose",
-  "status": "Pending",
-  "priority": "High",
-  "due_date": "2026-12-01"
-}
+```text
+task-management-app/
+│
+├── frontend/
+│   ├── src/
+│   ├── Dockerfile
+│   ├── nginx.conf
+│   └── package.json
+│
+├── backend/
+│   ├── app.py
+│   ├── database.py
+│   ├── models.py
+│   ├── requirements.txt
+│   └── Dockerfile
+│
+├── database/
+│   └── init.sql
+│
+├── docker-compose.yml
+├── .env.example
+├── .gitignore
+└── README.md
 ```
 
-## Push to GitHub
+## Security Practices
 
-Create an empty repository on GitHub named `task-management-app` (do not add a README or license there). Then run these commands from the project folder, replacing the username if needed:
+- Database credentials are configured using environment variables.
+- `.env` is excluded from Git using `.gitignore`.
+- PostgreSQL is not publicly exposed.
+- Backend port 5000 is not publicly exposed.
+- HTTP traffic is routed through Nginx.
 
-```bash
-git init
-git add .
-git commit -m "Initial TaskFlow application"
-git branch -M main
-git remote add origin https://github.com/YOUR_GITHUB_USERNAME/task-management-app.git
-git push -u origin main
-```
+## Future Enhancements
 
-Never commit `.env`, database passwords, cloud credentials, or private SSH keys.
+- GitHub Actions CI/CD pipeline.
+- Trivy container image vulnerability scanning.
+- Docker Hub image publishing.
+- Automated deployment to AWS EC2.
+- Prometheus and Grafana monitoring.
+- HTTPS configuration.
+- Kubernetes deployment using Amazon EKS.
 
-## AWS deployment outline
+## Learning Outcomes
 
-1. Create an Ubuntu EC2 instance.
-2. Allow inbound TCP 80 from your IP for initial testing (or from the internet if you intentionally want a public demo).
-3. Install Docker Engine and the Docker Compose plugin.
-4. Clone this repository.
-5. Create a secure `.env` file on the EC2 host.
-6. Run `docker compose up -d --build`.
-7. Browse to the EC2 public IPv4 address.
+Through this project, I gained practical experience in:
 
-For production, use HTTPS, restrict administrative access, configure backups, and store secrets outside source control.
+- Linux and Ubuntu server administration.
+- AWS EC2 deployment.
+- Docker image creation and container management.
+- Docker Compose multi-container deployment.
+- Frontend and backend communication.
+- PostgreSQL database integration.
+- Nginx reverse proxy configuration.
+- Application troubleshooting.
+- Git and GitHub source code management.
 
-## Learning notes
+## Author
 
-This is one application with three containers, not three independently deployable microservices. It is intentionally kept simple for first-time deployment practice. You can later practise CI/CD, image registries, Terraform, monitoring, and Kubernetes with this same codebase.
+**Sai Krishna Thotakuri**
+
+GitHub: https://github.com/hey-Saikrishna
+
+LinkedIn: https://www.linkedin.com/in/saikrishna-thotakuri/
