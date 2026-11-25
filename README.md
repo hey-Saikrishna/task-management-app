@@ -1,4 +1,4 @@
-# TaskFlow – Task Management Application
+# TaskFlow - Task Management Application
 
 A containerized three-tier Task Management Application deployed on AWS EC2 using Docker Compose.
 
@@ -207,24 +207,6 @@ task-management-app/
 - HTTPS configuration.
 - Kubernetes deployment using Amazon EKS.
 
-## Learning Outcomes
+## Learning notes
 
-Through this project, I gained practical experience in:
-
-- Linux and Ubuntu server administration.
-- AWS EC2 deployment.
-- Docker image creation and container management.
-- Docker Compose multi-container deployment.
-- Frontend and backend communication.
-- PostgreSQL database integration.
-- Nginx reverse proxy configuration.
-- Application troubleshooting.
-- Git and GitHub source code management.
-
-## Author
-
-**Sai Krishna Thotakuri**
-
-GitHub: https://github.com/hey-Saikrishna
-
-LinkedIn: https://www.linkedin.com/in/saikrishna-thotakuri/
+This is one application with three containers, not three independently deployable microservices. It is intentionally kept simple for first-time deployment practice. You can later practise CI/CD, image registries, Terraform, monitoring, and Kubernetes with this same codebase.
