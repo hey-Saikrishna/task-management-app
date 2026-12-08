@@ -19,7 +19,21 @@ jobs:
       # Step 1: Checkout source code
       - name: Checkout Repository
         uses: actions/checkout@v4
+      # Step 2: Scan source code using Trivy
+      - name: Trivy Filesystem Security Scan
+        uses: aquasecurity/trivy-action@v0.36.0
+        with:
+          scan-type: fs
+          scan-ref: .
+          scanners: vuln,secret,misconfig
+          severity: HIGH,CRITICAL
+          ignore-unfixed: true
+          format: table
+          exit-code: '0'
 
+      # Step 3: Continue pipeline
+      - name: Trivy Scan Completed
+        run: echo "Trivy filesystem scan completed successfully"
       # Step 2: Configure Docker Buildx
       - name: Set up Docker Buildx
         uses: docker/setup-buildx-action@v3
