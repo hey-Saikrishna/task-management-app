@@ -1,3 +1,4 @@
+```yaml
 name: TaskFlow CI - Build, Scan and Push Docker Images
 
 on:
